@@ -1,0 +1,1999 @@
+{
+  "topics": [
+    "Linux & computer foundations",
+    "Networking, Git & scripting",
+    "Servers, Python & Docker",
+    "Compose & CI/CD",
+    "AWS & cloud foundations",
+    "Terraform, Ansible & Jenkins",
+    "Kubernetes fundamentals",
+    "Kubernetes troubleshooting & safe recovery",
+    "Observability, SRE & security",
+    "Project implementation & deployment",
+    "Free certificate route & hardening",
+    "Technical assessments & job applications",
+    "Release engineering"
+  ],
+  "lessons": [
+    {
+      "title": "Launch & your first terminal",
+      "resource": "dev",
+      "section": "Read what DevOps is and its practices; stop after CI/CD and monitoring.",
+      "lab": "Draw developer → Git → test → deploy → monitor on paper; open PowerShell; run wsl --status (if missing, use Microsoft setup link); read what OS, shell and server mean.",
+      "python": "Print your name and today's goal using print(); CS50P week 0: functions and variables introduction.",
+      "project": "Create a folder named ascend-notes; write your career goal and learning rules in day01.md.",
+      "question": "Why do teams use DevOps?",
+      "answer": "To make changes safely and reliably through collaboration and automation.",
+      "prep": "Windows PC; check free disk space. Tonight: only do setup if time is short.",
+      "week": 0,
+      "revision": false,
+      "day": 1,
+      "link": [
+        "AWS · What is DevOps?",
+        "https://aws.amazon.com/devops/what-is-devops/"
+      ],
+      "py": [
+        "Functions & variables",
+        "https://cs50.harvard.edu/python/weeks/0/"
+      ]
+    },
+    {
+      "title": "Install your Linux workspace",
+      "resource": "wsl",
+      "section": "Prerequisites, Install WSL command, Set up user info.",
+      "lab": "Open PowerShell as administrator; run wsl --install if absent; restart if asked, launch Ubuntu, create username/password (typing password is invisible); run pwd, whoami, uname -a in Ubuntu.",
+      "python": "Run python3 --version in Ubuntu, install python3 if absent via apt; use the interactive Python prompt to add 2 + 3, then exit().",
+      "project": "Record Windows and Ubuntu version; create ~/ascend-lab; save terminal screenshot.",
+      "question": "What is WSL?",
+      "answer": "A way to run a Linux environment on Windows.",
+      "prep": "Admin permission and internet; restart if needed; browser fallback LabEx Linux.",
+      "week": 0,
+      "revision": false,
+      "day": 2,
+      "link": [
+        "Microsoft Learn · Install WSL",
+        "https://learn.microsoft.com/windows/wsl/install"
+      ],
+      "py": [
+        "Functions & variables",
+        "https://cs50.harvard.edu/python/weeks/0/"
+      ]
+    },
+    {
+      "title": "Files and directories",
+      "resource": "linux",
+      "section": "Opening a terminal and changing directories; use ls, pwd, cd, mkdir.",
+      "lab": "mkdir -p ~/ascend-lab/logs; cd ~/ascend-lab; touch status.txt; ls -la; cp status.txt backup.txt; mv backup.txt logs/; list recursively.",
+      "python": "Read input() and variables; ask for a server name and print a greeting using an f-string.",
+      "project": "Create folders app, scripts, docs and logs; draw their tree.",
+      "question": "What does pwd show?",
+      "answer": "The current working directory.",
+      "prep": "Ubuntu ready; keep all experiments inside ~/ascend-lab.",
+      "week": 0,
+      "revision": false,
+      "day": 3,
+      "link": [
+        "Ubuntu · The Linux command line for beginners",
+        "https://ubuntu.com/os/docs/latest/tutorial/learn-the-command-line/the-linux-command-line-for-beginners/"
+      ],
+      "py": [
+        "Functions & variables",
+        "https://cs50.harvard.edu/python/weeks/0/"
+      ]
+    },
+    {
+      "title": "Read, search and edit files",
+      "resource": "linux",
+      "section": "Creating folders, manipulating files and combining commands.",
+      "lab": "Within ascend-lab: printf 'OK\\nERROR\\nOK\\n' > logs/demo.log; cat logs/demo.log; grep ERROR logs/demo.log; wc -l logs/demo.log; open nano status.txt, save Ctrl+O then Ctrl+X.",
+      "python": "Experiment with int(), float() and string methods; turn input milliseconds into seconds.",
+      "project": "Save demo.log and a note explaining > versus >> and the pipe symbol.",
+      "question": "What does grep return?",
+      "answer": "Lines that match a pattern.",
+      "prep": "Ubuntu and your sandbox folders.",
+      "week": 0,
+      "revision": false,
+      "day": 4,
+      "link": [
+        "Ubuntu · The Linux command line for beginners",
+        "https://ubuntu.com/os/docs/latest/tutorial/learn-the-command-line/the-linux-command-line-for-beginners/"
+      ],
+      "py": [
+        "Functions & variables",
+        "https://cs50.harvard.edu/python/weeks/0/"
+      ]
+    },
+    {
+      "title": "Permissions & users",
+      "resource": "journey",
+      "section": "Grasshopper: User Management and Permissions; read chmod and owner/group/other sections.",
+      "lab": "whoami; id; ls -l status.txt; chmod 600 status.txt; ls -l status.txt; chmod 644 status.txt; explain each permission bit; don't use chmod 777.",
+      "python": "Write a function greet(name) that returns a string; call twice with different names.",
+      "project": "Record before/after permissions, why secrets should be private, and safe cleanup.",
+      "question": "What does chmod 600 allow?",
+      "answer": "Owner read/write only, no access for group or others.",
+      "prep": "Your own status.txt; never modify system files.",
+      "week": 0,
+      "revision": false,
+      "day": 5,
+      "link": [
+        "Linux Journey · Linux fundamentals",
+        "https://linuxjourney.com/"
+      ],
+      "py": [
+        "Functions & variables",
+        "https://cs50.harvard.edu/python/weeks/0/"
+      ]
+    },
+    {
+      "title": "Processes and packages",
+      "resource": "journey",
+      "section": "Journeyman: Processes; Grasshopper: Packages.",
+      "lab": "Run ps aux | head (type the pipe between commands); top, press q; start sleep 120 &; run jobs; kill %1 if job 1 is your sleep; run df -h and free -h; sudo apt update if internet is available.",
+      "python": "CS50P problem set 0: attempt indoor.py and playback.py; submit in CS50's environment only if pursuing certificate.",
+      "project": "Create docs/linux-cheatsheet.md: command, purpose, observed output.",
+      "question": "What is a process?",
+      "answer": "A running instance of a program.",
+      "prep": "Ubuntu, own terminal, no other background jobs.",
+      "week": 0,
+      "revision": false,
+      "day": 6,
+      "link": [
+        "Linux Journey · Linux fundamentals",
+        "https://linuxjourney.com/"
+      ],
+      "py": [
+        "Functions & variables",
+        "https://cs50.harvard.edu/python/weeks/0/"
+      ]
+    },
+    {
+      "title": "Boss battle · Linux & computer foundations",
+      "resource": "dev",
+      "section": "Review the exact lessons and notes from this week. Start without notes, then revisit any missed section.",
+      "lab": "Create a directory tree from memory, protect a file, find an ERROR line and explain the difference between a process and a file.",
+      "python": "Redo one exercise from this week without copying. Test a normal case and an invalid or edge case; explain the output.",
+      "project": "Collect your own evidence, commit a sanitized summary of the week, and update your project issues. If a core task was missed, finish it before progressing.",
+      "question": "Can you explain this week’s most important tool, its use, one failure mode and how you diagnosed it?",
+      "answer": "Use your lab evidence: define what it does, show one command or artifact, describe a failure and explain the verified fix. Score with the rubric.",
+      "prep": "Bring this week’s notes, error journal, repo and lab access. Reserve 30 minutes for catch-up.",
+      "week": 0,
+      "revision": true,
+      "day": 7,
+      "link": [
+        "AWS · What is DevOps?",
+        "https://aws.amazon.com/devops/what-is-devops/"
+      ],
+      "py": [
+        "Functions & variables",
+        "https://cs50.harvard.edu/python/weeks/0/"
+      ]
+    },
+    {
+      "title": "IP, ports and localhost",
+      "resource": "net",
+      "section": "IP addresses, IPv4 vs IPv6, public/private addresses.",
+      "lab": "ip addr; hostname -I; ping -c 3 127.0.0.1; ss -ltn; run python3 -m http.server 8000 in one terminal (sandbox only); curl -I http://127.0.0.1:8000 in a second; Ctrl+C stops server.",
+      "python": "Use if/elif/else to classify HTTP status 200, 404, 500.",
+      "project": "Write a network map: client, IP, port and server.",
+      "question": "What is a port?",
+      "answer": "A numbered endpoint used to direct traffic to a service.",
+      "prep": "Two Ubuntu terminal windows.",
+      "week": 1,
+      "revision": false,
+      "day": 8,
+      "link": [
+        "Cloudflare Learning · What is an IP address?",
+        "https://www.cloudflare.com/learning/network-layer/what-is-an-ip-address/"
+      ],
+      "py": [
+        "Conditionals",
+        "https://cs50.harvard.edu/python/weeks/1/"
+      ]
+    },
+    {
+      "title": "DNS and HTTP",
+      "resource": "dns",
+      "section": "DNS resolution steps; then MDN HTTP overview: client, server, request and response.",
+      "lab": "getent hosts example.com; curl -I https://example.com; compare scheme, host, port and status; test curl -I http://127.0.0.1:9999 with no server.",
+      "python": "Use comparison operators and Boolean conditions to classify health based on status and latency.",
+      "project": "Define health checks: endpoint, status, timeout, expected response.",
+      "question": "DNS vs HTTP?",
+      "answer": "DNS resolves names; HTTP transfers requests and responses.",
+      "prep": "Internet; use local server from prior day if needed.",
+      "week": 1,
+      "revision": false,
+      "day": 9,
+      "link": [
+        "Cloudflare Learning · What is DNS?",
+        "https://www.cloudflare.com/learning/dns/what-is-dns/"
+      ],
+      "py": [
+        "Conditionals",
+        "https://cs50.harvard.edu/python/weeks/1/"
+      ]
+    },
+    {
+      "title": "Git fundamentals",
+      "resource": "git",
+      "section": "Checking status, tracking, staging and committing changes.",
+      "lab": "git --version; install git via apt if absent; git config --global user.name and user.email using your chosen Git identity; cd ~/ascend-lab; git init; git add docs; git status; git commit -m 'Add learning notes'; git log --oneline.",
+      "python": "CS50P week 1: conditionals; attempt deep.py or bank.py.",
+      "project": "Start a dedicated training repo; add .gitignore for .env, .venv, logs and secrets.",
+      "question": "What is staging?",
+      "answer": "Selecting changes for the next commit.",
+      "prep": "Git and chosen name/email; use GitHub no-reply address if desired.",
+      "week": 1,
+      "revision": false,
+      "day": 10,
+      "link": [
+        "Pro Git · Recording Changes",
+        "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository"
+      ],
+      "py": [
+        "Conditionals",
+        "https://cs50.harvard.edu/python/weeks/1/"
+      ]
+    },
+    {
+      "title": "Branches, GitHub and pull requests",
+      "resource": "gh",
+      "section": "Follow Skills exercise steps 1–5; read branch introduction in Learn Git Branching.",
+      "lab": "Create Skills exercise repo; create a branch; edit README; open a pull request; merge; locally create branch feature/notes, edit docs, commit, switch back, merge.",
+      "python": "Write a status classifier function; test manually with 200, 503 and 404.",
+      "project": "Open a repository for learning evidence (private initially); commit sanitized notes only.",
+      "question": "Why use a pull request?",
+      "answer": "Review changes before integrating them.",
+      "prep": "GitHub free account; never paste tokens into code.",
+      "week": 1,
+      "revision": false,
+      "day": 11,
+      "link": [
+        "GitHub Skills · Introduction to GitHub",
+        "https://github.com/skills/introduction-to-github"
+      ],
+      "py": [
+        "Conditionals",
+        "https://cs50.harvard.edu/python/weeks/1/"
+      ]
+    },
+    {
+      "title": "Bash scripting",
+      "resource": "bash",
+      "section": "Variables, command substitution, if statements, loops and exit status.",
+      "lab": "Create scripts/health.sh in nano; first line #!/usr/bin/env bash; add echo, date, df -h; chmod +x scripts/health.sh; ./scripts/health.sh; check echo $?; try test -f missing.txt and check exit code.",
+      "python": "Write a for-loop to print the health of three services.",
+      "project": "Save bash health script; document how exit codes signal results.",
+      "question": "What does exit status 0 mean?",
+      "answer": "Success for a conventional Unix command.",
+      "prep": "Linux terminal, sandbox repo.",
+      "week": 1,
+      "revision": false,
+      "day": 12,
+      "link": [
+        "Ryan's Tutorials · Bash scripting",
+        "https://ryanstutorials.net/bash-scripting-tutorial/"
+      ],
+      "py": [
+        "Conditionals",
+        "https://cs50.harvard.edu/python/weeks/1/"
+      ]
+    },
+    {
+      "title": "Debugging and remote basics",
+      "resource": "bandit",
+      "section": "Read Level 0 and Level 0→1 instructions; practice only challenge account authorized by OverTheWire.",
+      "lab": "ssh -p 2220 bandit0@bandit.labs.overthewire.org using provided practice password; read level instructions; log out; use ssh -V, curl -v localhost:9999, ss -ltn.",
+      "python": "CS50P week 2 loops: while and for; attempt camel.py or coke.py.",
+      "project": "Write incident note: connection refused vs DNS failure; record diagnosis and fix.",
+      "question": "When is SSH useful?",
+      "answer": "Secure remote terminal access to authorized machines.",
+      "prep": "Internet; if SSH blocked, review man ssh and simulate local connectivity.",
+      "week": 1,
+      "revision": false,
+      "day": 13,
+      "link": [
+        "OverTheWire · Bandit",
+        "https://overthewire.org/wargames/bandit/"
+      ],
+      "py": [
+        "Conditionals",
+        "https://cs50.harvard.edu/python/weeks/1/"
+      ]
+    },
+    {
+      "title": "Boss battle · Networking, Git & scripting",
+      "resource": "net",
+      "section": "Review the exact lessons and notes from this week. Start without notes, then revisit any missed section.",
+      "lab": "Diagnose a local HTTP service that cannot be reached; create a branch, make a commit, merge it and recover from a deliberately broken shell command.",
+      "python": "Redo one exercise from this week without copying. Test a normal case and an invalid or edge case; explain the output.",
+      "project": "Collect your own evidence, commit a sanitized summary of the week, and update your project issues. If a core task was missed, finish it before progressing.",
+      "question": "Can you explain this week’s most important tool, its use, one failure mode and how you diagnosed it?",
+      "answer": "Use your lab evidence: define what it does, show one command or artifact, describe a failure and explain the verified fix. Score with the rubric.",
+      "prep": "Bring this week’s notes, error journal, repo and lab access. Reserve 30 minutes for catch-up.",
+      "week": 1,
+      "revision": true,
+      "day": 14,
+      "link": [
+        "Cloudflare Learning · What is an IP address?",
+        "https://www.cloudflare.com/learning/network-layer/what-is-an-ip-address/"
+      ],
+      "py": [
+        "Conditionals",
+        "https://cs50.harvard.edu/python/weeks/1/"
+      ]
+    },
+    {
+      "title": "What is an application server?",
+      "resource": "fast",
+      "section": "Create a first FastAPI app; understand HTTP route and JSON.",
+      "lab": "Inside ~/ascend-lab make app; create venv: python3 -m venv .venv (install python3-venv if missing); source .venv/bin/activate; pip install fastapi uvicorn; copy minimal example into app/main.py; run uvicorn app.main:app --port 8000 and curl /health after adding route.",
+      "python": "Functions with parameters/return; implement health status dictionary.",
+      "project": "Build disposable demo service, not final flagship project; add GET /health returning status ok.",
+      "question": "What does a health endpoint prove?",
+      "answer": "It reports whether the checked service is presently responding.",
+      "prep": "Git repo and Python; prepare internet for packages.",
+      "week": 2,
+      "revision": false,
+      "day": 15,
+      "link": [
+        "FastAPI · First Steps",
+        "https://fastapi.tiangolo.com/tutorial/first-steps/"
+      ],
+      "py": [
+        "Loops",
+        "https://cs50.harvard.edu/python/weeks/2/"
+      ]
+    },
+    {
+      "title": "Python environments & errors",
+      "resource": "venv",
+      "section": "Creating virtual environments; managing packages.",
+      "lab": "Activate .venv; python -m pip list; pip freeze > requirements.txt; deactivate; reactivate; run uvicorn again; intentionally import a missing package in a scratch file and interpret traceback.",
+      "python": "CS50P week 3 exceptions: try/except; validate integer input; attempt fuel.py.",
+      "project": "Pin actual dependencies; ignore .venv; write run steps in README.",
+      "question": "Why use a virtual environment?",
+      "answer": "To isolate a project's Python dependencies.",
+      "prep": "Yesterday's app, requirements file and venv.",
+      "week": 2,
+      "revision": false,
+      "day": 16,
+      "link": [
+        "Python · Virtual environments and packages",
+        "https://docs.python.org/3/tutorial/venv.html"
+      ],
+      "py": [
+        "Loops",
+        "https://cs50.harvard.edu/python/weeks/2/"
+      ]
+    },
+    {
+      "title": "Nginx reverse proxy",
+      "resource": "nginx",
+      "section": "Starting, stopping and reloading configuration; setting up a simple proxy server.",
+      "lab": "Install nginx in Ubuntu via sudo apt install nginx if permitted; run app on 8000; configure a separate local Nginx server block on 8080 forwarding to 127.0.0.1:8000; sudo nginx -t; reload with sudo nginx -s reload if running; curl -i http://localhost:8080/health.",
+      "python": "Parse a sample log line with split() and count status codes using a dictionary.",
+      "project": "Draw browser → Nginx → API. Save sanitized config and explain proxy ports.",
+      "question": "What does a reverse proxy do?",
+      "answer": "Accepts requests and forwards them to backend services.",
+      "prep": "FastAPI running; no public port exposure; only lab config.",
+      "week": 2,
+      "revision": false,
+      "day": 17,
+      "link": [
+        "NGINX · Beginner's Guide",
+        "https://nginx.org/en/docs/beginners_guide.html"
+      ],
+      "py": [
+        "Loops",
+        "https://cs50.harvard.edu/python/weeks/2/"
+      ]
+    },
+    {
+      "title": "Docker installation and containers",
+      "resource": "docker",
+      "section": "Get Docker; What is a container?; Run your first container.",
+      "lab": "Install Docker Desktop on Windows using WSL2 integration if suitable, or use a free browser Docker lab; docker version; docker run --rm hello-world; docker run --rm -p 8081:80 nginx; curl localhost:8081 in second shell; stop with Ctrl+C.",
+      "python": "Use pathlib.Path to check whether requirements.txt exists.",
+      "project": "Record Docker version, run command and image/container distinction.",
+      "question": "Image vs container?",
+      "answer": "Image is a packaged template; container is its running instance.",
+      "prep": "Virtualization enabled; free disk; avoid enabling paid features.",
+      "week": 2,
+      "revision": false,
+      "day": 18,
+      "link": [
+        "Docker · Get started",
+        "https://docs.docker.com/get-started/"
+      ],
+      "py": [
+        "Loops",
+        "https://cs50.harvard.edu/python/weeks/2/"
+      ]
+    },
+    {
+      "title": "Build your own Docker image",
+      "resource": "workshop",
+      "section": "Containerize an application; update the application.",
+      "lab": "Create Dockerfile using FROM python:3.12-slim; WORKDIR /app; COPY requirements.txt .; RUN pip install --no-cache-dir -r requirements.txt; COPY app ./app; CMD [\"uvicorn\",\"app.main:app\",\"--host\",\"0.0.0.0\",\"--port\",\"8000\"]; build docker build -t ascend-demo:dev .; run with port mapping 127.0.0.1:8002:8000; curl health.",
+      "python": "CS50P week 4 libraries: import random and statistics; generate sample latency list and calculate mean.",
+      "project": "Add Dockerfile and .dockerignore; document how layers speed builds.",
+      "question": "What is port mapping?",
+      "answer": "Connecting a host port to a container port.",
+      "prep": "Docker running, requirements and app.",
+      "week": 2,
+      "revision": false,
+      "day": 19,
+      "link": [
+        "Docker · Get started workshop",
+        "https://docs.docker.com/get-started/workshop/"
+      ],
+      "py": [
+        "Loops",
+        "https://cs50.harvard.edu/python/weeks/2/"
+      ]
+    },
+    {
+      "title": "Containers under pressure",
+      "resource": "workshop",
+      "section": "Share the app concepts; persistence and bind mounts.",
+      "lab": "docker ps; docker logs CONTAINER (replace placeholder with actual ID); docker exec -it CONTAINER sh; inspect process; stop your own demo container; observe curl failure; restart using docker run; test a named volume using workshop instructions.",
+      "python": "Write a small status report using a list of dictionaries; print service name and status.",
+      "project": "Capture a controlled outage and recovery time; document exact commands.",
+      "question": "When are volumes needed?",
+      "answer": "For persistent data beyond a container's lifecycle.",
+      "prep": "Docker sandbox and demo image.",
+      "week": 2,
+      "revision": false,
+      "day": 20,
+      "link": [
+        "Docker · Get started workshop",
+        "https://docs.docker.com/get-started/workshop/"
+      ],
+      "py": [
+        "Loops",
+        "https://cs50.harvard.edu/python/weeks/2/"
+      ]
+    },
+    {
+      "title": "Boss battle · Servers, Python & Docker",
+      "resource": "fast",
+      "section": "Review the exact lessons and notes from this week. Start without notes, then revisit any missed section.",
+      "lab": "Start the demo app, verify /health, diagnose an invalid port, package it and explain image vs container.",
+      "python": "Redo one exercise from this week without copying. Test a normal case and an invalid or edge case; explain the output.",
+      "project": "Collect your own evidence, commit a sanitized summary of the week, and update your project issues. If a core task was missed, finish it before progressing.",
+      "question": "Can you explain this week’s most important tool, its use, one failure mode and how you diagnosed it?",
+      "answer": "Use your lab evidence: define what it does, show one command or artifact, describe a failure and explain the verified fix. Score with the rubric.",
+      "prep": "Bring this week’s notes, error journal, repo and lab access. Reserve 30 minutes for catch-up.",
+      "week": 2,
+      "revision": true,
+      "day": 21,
+      "link": [
+        "FastAPI · First Steps",
+        "https://fastapi.tiangolo.com/tutorial/first-steps/"
+      ],
+      "py": [
+        "Loops",
+        "https://cs50.harvard.edu/python/weeks/2/"
+      ]
+    },
+    {
+      "title": "Two services with Compose",
+      "resource": "compose",
+      "section": "Setup; define services; build and run app with Compose.",
+      "lab": "Create compose.yaml from quickstart patterns with api build: . and ports 127.0.0.1:8002:8000; add Nginx image as separate service on 8081; docker compose config; docker compose up -d; docker compose ps; docker compose down.",
+      "python": "Read JSON with json.loads; serialize a service dictionary with json.dumps.",
+      "project": "Commit Compose file and document network names; optional proxy to api:8000 after confirming service name.",
+      "question": "What does Compose orchestrate?",
+      "answer": "A set of related containers on one machine.",
+      "prep": "Docker CLI and Compose plugin.",
+      "week": 3,
+      "revision": false,
+      "day": 22,
+      "link": [
+        "Docker · Docker Compose quickstart",
+        "https://docs.docker.com/compose/gettingstarted/"
+      ],
+      "py": [
+        "Libraries",
+        "https://cs50.harvard.edu/python/weeks/4/"
+      ]
+    },
+    {
+      "title": "Environment and configuration",
+      "resource": "yaml",
+      "section": "Mappings, sequences and indentation; strings and comments.",
+      "lab": "Add environment: APP_ENV: dev to api in Compose; read variable from os.environ.get in Python; docker compose up -d --build; inspect env via docker compose exec api env; keep secrets out of committed files.",
+      "python": "Read CS50P exceptions notes; handle missing config with a default and clear error.",
+      "project": "Create .env.example with harmless placeholders; add local .env to .gitignore.",
+      "question": "Why not commit real secrets?",
+      "answer": "They can be exposed through repository history.",
+      "prep": "Compose and editor; use dummy values only.",
+      "week": 3,
+      "revision": false,
+      "day": 23,
+      "link": [
+        "Learn X in Y Minutes · YAML",
+        "https://learnxinyminutes.com/yaml/"
+      ],
+      "py": [
+        "Libraries",
+        "https://cs50.harvard.edu/python/weeks/4/"
+      ]
+    },
+    {
+      "title": "Unit tests and CI fundamentals",
+      "resource": "pytest",
+      "section": "Install pytest; create first test; assertions.",
+      "lab": "pip install pytest inside venv; write tests/test_health.py for a pure classify function; run python -m pytest -q; deliberately change expected value and restore; record pass and failure.",
+      "python": "CS50P week 5 unit tests; write 3 tests for a status classifier.",
+      "project": "Commit tests and dependency file; define acceptance criteria.",
+      "question": "CI vs CD?",
+      "answer": "CI integrates and tests changes; CD keeps or deploys releases ready.",
+      "prep": "Venv and simple function.",
+      "week": 3,
+      "revision": false,
+      "day": 24,
+      "link": [
+        "pytest · Get started",
+        "https://docs.pytest.org/en/stable/getting-started.html"
+      ],
+      "py": [
+        "Libraries",
+        "https://cs50.harvard.edu/python/weeks/4/"
+      ]
+    },
+    {
+      "title": "Your first GitHub Actions workflow",
+      "resource": "actions",
+      "section": "Creating first workflow; viewing workflow results.",
+      "lab": "In GitHub repo create .github/workflows/ci.yml, follow quickstart for a push event; commit branch; open Actions tab; inspect event, job, runner and log.",
+      "python": "Extract function from script and call it from tests.",
+      "project": "Replace demo echo with checkout, setup Python and pytest steps using official guidance next day.",
+      "question": "What triggers a workflow?",
+      "answer": "An event such as push or pull_request.",
+      "prep": "GitHub free account, sanitized repo.",
+      "week": 3,
+      "revision": false,
+      "day": 25,
+      "link": [
+        "GitHub Actions · Quickstart",
+        "https://docs.github.com/en/actions/get-started/quickstart"
+      ],
+      "py": [
+        "Libraries",
+        "https://cs50.harvard.edu/python/weeks/4/"
+      ]
+    },
+    {
+      "title": "Test and build pipeline",
+      "resource": "actionsPy",
+      "section": "Run tests with pytest; install dependencies and setup-python.",
+      "lab": "Follow Python workflow example tailored to repo; use pull_request and push; install requirements and pytest; run python -m pytest; add docker build step using repo Dockerfile; read logs and fix a deliberate test failure.",
+      "python": "CS50P problem set 5: attempt test_twttr.py or test_bank.py after solving required corresponding problems.",
+      "project": "Save passing workflow screenshot and failed-run explanation.",
+      "question": "What is a runner?",
+      "answer": "The machine that executes jobs.",
+      "prep": "Repo workflow, tests and Dockerfile.",
+      "week": 3,
+      "revision": false,
+      "day": 26,
+      "link": [
+        "GitHub Actions · Building and testing Python",
+        "https://docs.github.com/en/actions/use-cases-and-examples/building-and-testing/building-and-testing-python"
+      ],
+      "py": [
+        "Libraries",
+        "https://cs50.harvard.edu/python/weeks/4/"
+      ]
+    },
+    {
+      "title": "Versioning & rollback",
+      "resource": "reg",
+      "section": "Publishing images to GitHub Packages; concepts of tags and permissions; local build is enough today.",
+      "lab": "Build ascend-demo:v1 then alter a harmless response and build v2; run v2 then stop it; run v1 and verify previous response; optionally publish sanitized image to GHCR only if free and visibility understood.",
+      "python": "Use argparse for --version and --service inputs.",
+      "project": "Document repeatable rollout and rollback with versioned images; do not publish secrets.",
+      "question": "Why avoid only latest?",
+      "answer": "It is mutable, making rollback and reproducibility harder.",
+      "prep": "Local Docker; GitHub package publishing optional.",
+      "week": 3,
+      "revision": false,
+      "day": 27,
+      "link": [
+        "GitHub Docs · Publishing Docker images",
+        "https://docs.github.com/en/actions/use-cases-and-examples/publishing-packages/publishing-docker-images"
+      ],
+      "py": [
+        "Libraries",
+        "https://cs50.harvard.edu/python/weeks/4/"
+      ]
+    },
+    {
+      "title": "Boss battle · Compose & CI/CD",
+      "resource": "compose",
+      "section": "Review the exact lessons and notes from this week. Start without notes, then revisit any missed section.",
+      "lab": "Push a small change, break a unit test deliberately, inspect CI, fix it, build an image and restore the last healthy version.",
+      "python": "Redo one exercise from this week without copying. Test a normal case and an invalid or edge case; explain the output.",
+      "project": "Collect your own evidence, commit a sanitized summary of the week, and update your project issues. If a core task was missed, finish it before progressing.",
+      "question": "Can you explain this week’s most important tool, its use, one failure mode and how you diagnosed it?",
+      "answer": "Use your lab evidence: define what it does, show one command or artifact, describe a failure and explain the verified fix. Score with the rubric.",
+      "prep": "Bring this week’s notes, error journal, repo and lab access. Reserve 30 minutes for catch-up.",
+      "week": 3,
+      "revision": true,
+      "day": 28,
+      "link": [
+        "Docker · Docker Compose quickstart",
+        "https://docs.docker.com/compose/gettingstarted/"
+      ],
+      "py": [
+        "Libraries",
+        "https://cs50.harvard.edu/python/weeks/4/"
+      ]
+    },
+    {
+      "title": "Cloud basics & AWS Educate",
+      "resource": "aws",
+      "section": "AWS Educate registration and beginner courses; begin Introduction to Cloud 101 or equivalent current beginner module.",
+      "lab": "Sign up with email, no credit card; locate free learning lab; identify regions/availability zones, IaaS/PaaS/SaaS; draw local versus cloud architecture.",
+      "python": "CS50P week 6 file I/O: write service statuses into a text file.",
+      "project": "Create architecture doc with cloud assumptions and cost guardrails.",
+      "question": "What is cloud computing?",
+      "answer": "On-demand computing resources delivered over a network.",
+      "prep": "Email access; no paid AWS account needed.",
+      "week": 4,
+      "revision": false,
+      "day": 29,
+      "link": [
+        "AWS Educate · Cloud essentials and free labs",
+        "https://aws.amazon.com/getting-started/cloud-essentials/"
+      ],
+      "py": [
+        "File I/O",
+        "https://cs50.harvard.edu/python/weeks/6/"
+      ]
+    },
+    {
+      "title": "IAM least privilege",
+      "resource": "iam",
+      "section": "What IAM is; users, roles, policies and temporary credentials.",
+      "lab": "In Educate sandbox if offered, inspect permissions only; otherwise diagram app role with S3 read and no admin; explain allowed versus denied action; never share access keys.",
+      "python": "Write a dictionary of mock role permissions and a function checking whether an action is allowed.",
+      "project": "Record least-privilege design and credentials policy.",
+      "question": "Why prefer roles?",
+      "answer": "Temporary scoped credentials avoid long-lived keys.",
+      "prep": "AWS Educate access or paper exercise.",
+      "week": 4,
+      "revision": false,
+      "day": 30,
+      "link": [
+        "AWS IAM · Introduction",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html"
+      ],
+      "py": [
+        "File I/O",
+        "https://cs50.harvard.edu/python/weeks/6/"
+      ]
+    },
+    {
+      "title": "EC2 virtual servers",
+      "resource": "ec2",
+      "section": "Instances, AMIs, instance types, key pairs, security groups.",
+      "lab": "Find AWS Educate Getting Started with Compute lab; follow provided sandbox start/stop instructions; note instance IP and firewall settings; if unavailable simulate with WSL HTTP server and draw EC2 steps.",
+      "python": "Use subprocess.run with a harmless command such as hostname, capture_output=True and check returncode.",
+      "project": "Document EC2 conceptual deployment runbook, no real paid instance.",
+      "question": "AMI vs instance?",
+      "answer": "AMI is a machine image; instance is its running VM.",
+      "prep": "Educate sandbox only.",
+      "week": 4,
+      "revision": false,
+      "day": 31,
+      "link": [
+        "AWS EC2 · What is Amazon EC2?",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
+      ],
+      "py": [
+        "File I/O",
+        "https://cs50.harvard.edu/python/weeks/6/"
+      ]
+    },
+    {
+      "title": "VPC and firewalling",
+      "resource": "vpc",
+      "section": "VPC basics, subnets, route tables and security groups.",
+      "lab": "Find AWS Educate Getting Started with Networking; complete available guided lab; sketch public/private subnets and routes; use curl on localhost to demonstrate open versus closed port.",
+      "python": "Convert sample CIDR strings to networks using ipaddress.ip_network.",
+      "project": "Draw network topology and inbound rules for HTTP and restricted admin access.",
+      "question": "What is a security group?",
+      "answer": "A stateful virtual firewall controlling traffic to resources.",
+      "prep": "Educate or local diagram alternative.",
+      "week": 4,
+      "revision": false,
+      "day": 32,
+      "link": [
+        "AWS VPC · What is Amazon VPC?",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html"
+      ],
+      "py": [
+        "File I/O",
+        "https://cs50.harvard.edu/python/weeks/6/"
+      ]
+    },
+    {
+      "title": "S3 & object storage",
+      "resource": "s3",
+      "section": "Buckets, objects, access controls and versioning.",
+      "lab": "Open eligible AWS Educate Storage lab; create only sandbox resources; upload a harmless text file if allowed; inspect object permissions; never make bucket public.",
+      "python": "Use pathlib to list fake backup files and compute SHA256 using hashlib.",
+      "project": "Write backup policy with retention, private access and restoration test.",
+      "question": "Object storage vs disk?",
+      "answer": "Objects are accessed by keys through an API rather than a mounted filesystem.",
+      "prep": "AWS sandbox; no real credentials in files.",
+      "week": 4,
+      "revision": false,
+      "day": 33,
+      "link": [
+        "AWS S3 · What is Amazon S3?",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+      ],
+      "py": [
+        "File I/O",
+        "https://cs50.harvard.edu/python/weeks/6/"
+      ]
+    },
+    {
+      "title": "Monitoring basics & badge",
+      "resource": "cw",
+      "section": "Metrics, logs and alarms overview; revisit AWS Educate course checklist.",
+      "lab": "Finish Compute or Storage learning and assessment; claim eligible digital badge when offered; compare CloudWatch with local monitoring; record score and gaps.",
+      "python": "CS50P week 6: exercise with CSV (read service,status rows); attempt lines.py or pizza.py.",
+      "project": "Add badge link only after actually earned; note AWS architecture remains lab-based.",
+      "question": "Metrics vs logs?",
+      "answer": "Metrics are numeric time series; logs are event records.",
+      "prep": "Educate learning progress; no payment.",
+      "week": 4,
+      "revision": false,
+      "day": 34,
+      "link": [
+        "AWS CloudWatch · What is CloudWatch?",
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+      ],
+      "py": [
+        "File I/O",
+        "https://cs50.harvard.edu/python/weeks/6/"
+      ]
+    },
+    {
+      "title": "Boss battle · AWS & cloud foundations",
+      "resource": "aws",
+      "section": "Review the exact lessons and notes from this week. Start without notes, then revisit any missed section.",
+      "lab": "Sketch a secure AWS workload with IAM, VPC, EC2 and S3; explain why inbound access is limited; complete an eligible Educate lab assessment and save evidence.",
+      "python": "Redo one exercise from this week without copying. Test a normal case and an invalid or edge case; explain the output.",
+      "project": "Collect your own evidence, commit a sanitized summary of the week, and update your project issues. If a core task was missed, finish it before progressing.",
+      "question": "Can you explain this week’s most important tool, its use, one failure mode and how you diagnosed it?",
+      "answer": "Use your lab evidence: define what it does, show one command or artifact, describe a failure and explain the verified fix. Score with the rubric.",
+      "prep": "Bring this week’s notes, error journal, repo and lab access. Reserve 30 minutes for catch-up.",
+      "week": 4,
+      "revision": true,
+      "day": 35,
+      "link": [
+        "AWS Educate · Cloud essentials and free labs",
+        "https://aws.amazon.com/getting-started/cloud-essentials/"
+      ],
+      "py": [
+        "File I/O",
+        "https://cs50.harvard.edu/python/weeks/6/"
+      ]
+    },
+    {
+      "title": "Terraform installation and IaC",
+      "resource": "tf",
+      "section": "What is Infrastructure as Code; Install Terraform tutorials.",
+      "lab": "Follow install guide for Linux or Windows with Docker accessible; terraform -version; create infra/ and main.tf; read provider and resource blocks before running anything.",
+      "python": "Parse mock resource data from JSON and print names.",
+      "project": "Commit a sanitized infra README that explains provider, resource, desired state.",
+      "question": "Why use IaC?",
+      "answer": "Repeatable, version-controlled infrastructure.",
+      "prep": "Docker + Terraform install; localhost only.",
+      "week": 5,
+      "revision": false,
+      "day": 36,
+      "link": [
+        "HashiCorp · Get Started — Docker",
+        "https://developer.hashicorp.com/terraform/tutorials/docker-get-started"
+      ],
+      "py": [
+        "File I/O",
+        "https://cs50.harvard.edu/python/weeks/6/"
+      ]
+    },
+    {
+      "title": "Terraform plan and apply",
+      "resource": "tfbuild",
+      "section": "Build infrastructure; initialize, format, plan, apply, inspect state.",
+      "lab": "Follow Docker container example in isolated infra folder; terraform init; terraform fmt; terraform validate; terraform plan; terraform apply after inspecting plan; docker ps; terraform destroy when finished.",
+      "python": "Use subprocess.run with list arguments to execute terraform version only; avoid shell=True.",
+      "project": "Commit main.tf and lockfile; ignore .terraform and tfstate files.",
+      "question": "What does terraform plan do?",
+      "answer": "Shows proposed changes without applying them.",
+      "prep": "Docker provider; no AWS provider or paid resources.",
+      "week": 5,
+      "revision": false,
+      "day": 37,
+      "link": [
+        "HashiCorp · Build infrastructure",
+        "https://developer.hashicorp.com/terraform/tutorials/docker-get-started/docker-build"
+      ],
+      "py": [
+        "File I/O",
+        "https://cs50.harvard.edu/python/weeks/6/"
+      ]
+    },
+    {
+      "title": "Terraform variables and outputs",
+      "resource": "tf",
+      "section": "Change infrastructure; Define input variables; Query data with outputs.",
+      "lab": "Recreate example; parameterize container port, add output for resource name; terraform plan -var='...' with an actual defined var; apply local changes, confirm and destroy.",
+      "python": "Read CSV inventory and produce JSON summary of resource status.",
+      "project": "Add variables.tf, outputs.tf and example values; include destroy instructions.",
+      "question": "Why keep state private?",
+      "answer": "It can contain sensitive values and infrastructure metadata.",
+      "prep": "Terraform lab only; clean up local resources.",
+      "week": 5,
+      "revision": false,
+      "day": 38,
+      "link": [
+        "HashiCorp · Get Started — Docker",
+        "https://developer.hashicorp.com/terraform/tutorials/docker-get-started"
+      ],
+      "py": [
+        "File I/O",
+        "https://cs50.harvard.edu/python/weeks/6/"
+      ]
+    },
+    {
+      "title": "Ansible configuration management",
+      "resource": "ansible",
+      "section": "Start automating, inventory, create playbook; use localhost not remote servers.",
+      "lab": "Create separate venv; pip install ansible; inventory localhost ansible_connection=local; playbook mkdir a test folder under your home using ansible.builtin.file; ansible-playbook -i inventory playbook.yaml; run twice and inspect changed count.",
+      "python": "Create safe config template with format() using dummy values.",
+      "project": "Commit localhost playbook and inventory; distinguish provision vs configure.",
+      "question": "What is idempotency?",
+      "answer": "Repeated runs converge to the same desired state.",
+      "prep": "Python venv, no root changes.",
+      "week": 5,
+      "revision": false,
+      "day": 39,
+      "link": [
+        "Ansible · Create a playbook",
+        "https://docs.ansible.com/projects/ansible/latest/getting_started/get_started_playbook.html"
+      ],
+      "py": [
+        "File I/O",
+        "https://cs50.harvard.edu/python/weeks/6/"
+      ]
+    },
+    {
+      "title": "Jenkins overview",
+      "resource": "jenkins",
+      "section": "Understand pipeline stages and Jenkinsfile; setup section optional due to RAM.",
+      "lab": "Use official running Jenkins in Docker tutorial only if laptop has sufficient RAM; otherwise read Jenkinsfile and draw equivalent of GitHub Actions pipeline; if local, create simple pipeline echo and run once.",
+      "python": "Write a test runner script using subprocess and return exit code.",
+      "project": "Add sample Jenkinsfile for test/build as alternate CI, not a second full production system.",
+      "question": "Controller vs agent?",
+      "answer": "Controller schedules jobs; agents execute them.",
+      "prep": "Docker; close other heavy apps; optional local Jenkins.",
+      "week": 5,
+      "revision": false,
+      "day": 40,
+      "link": [
+        "Jenkins · Build a Python app with PyInstaller",
+        "https://www.jenkins.io/doc/tutorials/build-a-python-app-with-pyinstaller/"
+      ],
+      "py": [
+        "File I/O",
+        "https://cs50.harvard.edu/python/weeks/6/"
+      ]
+    },
+    {
+      "title": "Integration and release discipline",
+      "resource": "actionsPy",
+      "section": "Review workflow and dependency caching; compare local build and CI.",
+      "lab": "Run tests, Docker build and Terraform validation from repo; record commands; break one harmless YAML indent, run docker compose config, fix it; review GitHub Actions logs.",
+      "python": "Read CS50P week 7 regular expressions: match status codes in sample log strings.",
+      "project": "Tag a learning checkpoint v0.1; document reproducibility and known limitations.",
+      "question": "What is config drift?",
+      "answer": "Actual configuration diverges from declared desired state.",
+      "prep": "Working repo and local tools.",
+      "week": 5,
+      "revision": false,
+      "day": 41,
+      "link": [
+        "GitHub Actions · Building and testing Python",
+        "https://docs.github.com/en/actions/use-cases-and-examples/building-and-testing/building-and-testing-python"
+      ],
+      "py": [
+        "File I/O",
+        "https://cs50.harvard.edu/python/weeks/6/"
+      ]
+    },
+    {
+      "title": "Boss battle · Terraform, Ansible & Jenkins",
+      "resource": "tf",
+      "section": "Review the exact lessons and notes from this week. Start without notes, then revisit any missed section.",
+      "lab": "Use Terraform plan/apply to create a disposable container, modify it, destroy it, and explain state; run a repeatable Ansible play against localhost.",
+      "python": "Redo one exercise from this week without copying. Test a normal case and an invalid or edge case; explain the output.",
+      "project": "Collect your own evidence, commit a sanitized summary of the week, and update your project issues. If a core task was missed, finish it before progressing.",
+      "question": "Can you explain this week’s most important tool, its use, one failure mode and how you diagnosed it?",
+      "answer": "Use your lab evidence: define what it does, show one command or artifact, describe a failure and explain the verified fix. Score with the rubric.",
+      "prep": "Bring this week’s notes, error journal, repo and lab access. Reserve 30 minutes for catch-up.",
+      "week": 5,
+      "revision": true,
+      "day": 42,
+      "link": [
+        "HashiCorp · Get Started — Docker",
+        "https://developer.hashicorp.com/terraform/tutorials/docker-get-started"
+      ],
+      "py": [
+        "File I/O",
+        "https://cs50.harvard.edu/python/weeks/6/"
+      ]
+    },
+    {
+      "title": "Kubernetes architecture",
+      "resource": "kube",
+      "section": "Module 1: create a cluster; control plane, worker, Pod.",
+      "lab": "Open free Killercoda Kubernetes playground; kubectl version --client; kubectl get nodes; kubectl cluster-info; inspect nodes; save output outside ephemeral lab.",
+      "python": "Use regex to validate simple service names; CS50P week 7 notes.",
+      "project": "Draw control plane and worker nodes, desired state and controllers.",
+      "question": "What is a Pod?",
+      "answer": "Smallest deployable Kubernetes unit containing one or more containers.",
+      "prep": "Internet for browser sandbox; session data is temporary.",
+      "week": 6,
+      "revision": false,
+      "day": 43,
+      "link": [
+        "Kubernetes · Learn Kubernetes Basics",
+        "https://kubernetes.io/docs/tutorials/kubernetes-basics/"
+      ],
+      "py": [
+        "Regular expressions",
+        "https://cs50.harvard.edu/python/weeks/7/"
+      ]
+    },
+    {
+      "title": "Deploy and inspect Pods",
+      "resource": "kube",
+      "section": "Module 2: Deploy an app; Module 3: Explore your app.",
+      "lab": "kubectl create deployment web --image=nginx; kubectl get deployments,pods; kubectl describe deployment web; kubectl logs deployment/web; identify container and namespace.",
+      "python": "Parse mock kubectl JSON using json.loads; extract metadata.name.",
+      "project": "Save deployment.yaml with kubectl get deployment web -o yaml only as reference; write minimal clean manifest.",
+      "question": "What does a Deployment manage?",
+      "answer": "Desired replicas and rollout of stateless Pods.",
+      "prep": "Fresh browser cluster; save manifests locally.",
+      "week": 6,
+      "revision": false,
+      "day": 44,
+      "link": [
+        "Kubernetes · Learn Kubernetes Basics",
+        "https://kubernetes.io/docs/tutorials/kubernetes-basics/"
+      ],
+      "py": [
+        "Regular expressions",
+        "https://cs50.harvard.edu/python/weeks/7/"
+      ]
+    },
+    {
+      "title": "Services and ports",
+      "resource": "ksvc",
+      "section": "Service definition, ClusterIP; labels/selectors.",
+      "lab": "Create deployment web; kubectl expose deployment web --port=80; kubectl get svc; kubectl port-forward svc/web 8080:80 in one shell; curl localhost:8080 in another; stop forward.",
+      "python": "Write a Python mapping from service to port; validate range 1–65535.",
+      "project": "Save minimal service manifest with matching labels and selector.",
+      "question": "Why have a Service?",
+      "answer": "Stable network identity for changing Pods.",
+      "prep": "Kubernetes playground; use lab terminal, not host.",
+      "week": 6,
+      "revision": false,
+      "day": 45,
+      "link": [
+        "Kubernetes · Service",
+        "https://kubernetes.io/docs/concepts/services-networking/service/"
+      ],
+      "py": [
+        "Regular expressions",
+        "https://cs50.harvard.edu/python/weeks/7/"
+      ]
+    },
+    {
+      "title": "Replica scaling & self-healing",
+      "resource": "kube",
+      "section": "Module 5: Scale up; replica count and load balancing.",
+      "lab": "kubectl scale deployment web --replicas=3; kubectl get pods -w (Ctrl+C); delete one Pod using actual name; watch replacement; scale down to 1.",
+      "python": "Record timestamps with datetime; calculate elapsed recovery seconds.",
+      "project": "Measure time to replacement in three trials and label local observation.",
+      "question": "What happens if a Deployment Pod dies?",
+      "answer": "Controller attempts to restore desired replicas.",
+      "prep": "Deployment in sandbox.",
+      "week": 6,
+      "revision": false,
+      "day": 46,
+      "link": [
+        "Kubernetes · Learn Kubernetes Basics",
+        "https://kubernetes.io/docs/tutorials/kubernetes-basics/"
+      ],
+      "py": [
+        "Regular expressions",
+        "https://cs50.harvard.edu/python/weeks/7/"
+      ]
+    },
+    {
+      "title": "YAML manifests & namespaces",
+      "resource": "kdeploy",
+      "section": "Create Deployment and inspect rollout status; compare declarative approach.",
+      "lab": "Create namespace ascend; write minimal deployment.yaml and service.yaml with metadata, spec and correct labels; kubectl apply -n ascend -f deployment.yaml; apply service; kubectl get all -n ascend.",
+      "python": "CS50P week 8 object-oriented basics: define a simple Service class (name, port).",
+      "project": "Store clean version-controlled k8s manifests and namespace instructions.",
+      "question": "kubectl create vs apply?",
+      "answer": "Create makes a resource; apply reconciles declarative configuration.",
+      "prep": "Save files on own laptop; browser reset loses lab changes.",
+      "week": 6,
+      "revision": false,
+      "day": 47,
+      "link": [
+        "Kubernetes · Deployments",
+        "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+      ],
+      "py": [
+        "Regular expressions",
+        "https://cs50.harvard.edu/python/weeks/7/"
+      ]
+    },
+    {
+      "title": "Rolling updates and rollback",
+      "resource": "kube",
+      "section": "Module 6: Update your app; deployment rollout.",
+      "lab": "Create web Deployment with explicit nginx tag supported by registry; update using kubectl set image deployment/web nginx=nginx:1.27; kubectl rollout status deployment/web; kubectl rollout history deployment/web; kubectl rollout undo deployment/web; verify image and health.",
+      "python": "Write tests for Service class name and port.",
+      "project": "Document before/after image plus rollback evidence.",
+      "question": "What is a rolling update?",
+      "answer": "Replacing instances gradually to reduce disruption.",
+      "prep": "Sandbox cluster and disposable deployment.",
+      "week": 6,
+      "revision": false,
+      "day": 48,
+      "link": [
+        "Kubernetes · Learn Kubernetes Basics",
+        "https://kubernetes.io/docs/tutorials/kubernetes-basics/"
+      ],
+      "py": [
+        "Regular expressions",
+        "https://cs50.harvard.edu/python/weeks/7/"
+      ]
+    },
+    {
+      "title": "Boss battle · Kubernetes fundamentals",
+      "resource": "kube",
+      "section": "Review the exact lessons and notes from this week. Start without notes, then revisit any missed section.",
+      "lab": "Deploy an image with two replicas, expose it, delete one Pod and explain the replacement observed from kubectl.",
+      "python": "Redo one exercise from this week without copying. Test a normal case and an invalid or edge case; explain the output.",
+      "project": "Collect your own evidence, commit a sanitized summary of the week, and update your project issues. If a core task was missed, finish it before progressing.",
+      "question": "Can you explain this week’s most important tool, its use, one failure mode and how you diagnosed it?",
+      "answer": "Use your lab evidence: define what it does, show one command or artifact, describe a failure and explain the verified fix. Score with the rubric.",
+      "prep": "Bring this week’s notes, error journal, repo and lab access. Reserve 30 minutes for catch-up.",
+      "week": 6,
+      "revision": true,
+      "day": 49,
+      "link": [
+        "Kubernetes · Learn Kubernetes Basics",
+        "https://kubernetes.io/docs/tutorials/kubernetes-basics/"
+      ],
+      "py": [
+        "Regular expressions",
+        "https://cs50.harvard.edu/python/weeks/7/"
+      ]
+    },
+    {
+      "title": "Configuration and secrets",
+      "resource": "kconfig",
+      "section": "ConfigMap overview and consume as environment; read Kubernetes Secret concept link in docs.",
+      "lab": "Create dummy ConfigMap, add envFrom to a lab Deployment; kubectl describe pod; use kubectl exec to confirm harmless env variable; create dummy secret with literal demo value; delete it after exercise.",
+      "python": "Read os.environ.get safely; never print real secrets.",
+      "project": "Create config example; document real secret handling and why base64 is not encryption.",
+      "question": "ConfigMap vs Secret?",
+      "answer": "ConfigMap stores non-sensitive config; Secret is intended for sensitive data with access protections.",
+      "prep": "Cluster, dummy values only.",
+      "week": 7,
+      "revision": false,
+      "day": 50,
+      "link": [
+        "Kubernetes · ConfigMaps",
+        "https://kubernetes.io/docs/concepts/configuration/configmap/"
+      ],
+      "py": [
+        "Object-oriented programming",
+        "https://cs50.harvard.edu/python/weeks/8/"
+      ]
+    },
+    {
+      "title": "Probes: readiness and liveness",
+      "resource": "kprobe",
+      "section": "Define HTTP liveness and readiness probes; distinguish startup probe.",
+      "lab": "Add readinessProbe httpGet path / port 80 to nginx Deployment; apply; watch ready; deliberately set path /missing; inspect events, restore /; keep probes on disposable lab.",
+      "python": "Write HTTP checker using urllib.request with timeout and try/except.",
+      "project": "Add health probe config to project templates; note readiness failure need not restart container.",
+      "question": "Readiness vs liveness?",
+      "answer": "Readiness controls traffic eligibility; liveness can trigger a restart.",
+      "prep": "Saved Deployment; browser lab.",
+      "week": 7,
+      "revision": false,
+      "day": 51,
+      "link": [
+        "Kubernetes · Configure liveness, readiness and startup probes",
+        "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/"
+      ],
+      "py": [
+        "Object-oriented programming",
+        "https://cs50.harvard.edu/python/weeks/8/"
+      ]
+    },
+    {
+      "title": "CrashLoopBackOff & logs",
+      "resource": "kdebug",
+      "section": "Debugging Pods; container crashes, previous logs and events.",
+      "lab": "Create scratch Pod with busybox command sh -c 'exit 1' and restartPolicy Always; kubectl get pods; describe pod; kubectl logs POD --previous; delete only scratch Pod.",
+      "python": "Implement log parser counting ERROR lines from a sample file.",
+      "project": "Write incident report with symptom, evidence, root cause and corrective action.",
+      "question": "What does CrashLoopBackOff mean?",
+      "answer": "Repeated container crashes with increasing restart delay.",
+      "prep": "Temporary cluster and sample logs.",
+      "week": 7,
+      "revision": false,
+      "day": 52,
+      "link": [
+        "Kubernetes · Debug Pods",
+        "https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/"
+      ],
+      "py": [
+        "Object-oriented programming",
+        "https://cs50.harvard.edu/python/weeks/8/"
+      ]
+    },
+    {
+      "title": "Image & connectivity failures",
+      "resource": "kdebug",
+      "section": "Pod waiting, image pull errors, service debugging.",
+      "lab": "Create scratch Deployment with intentionally invalid nginx tag; describe events; fix with valid tag; create Service with mismatched selector; compare kubectl get endpoints and pod labels; fix selector.",
+      "python": "Implement retry loop maximum 3 attempts with a pause; do not retry without bounds.",
+      "project": "Add failure library: invalid image and wrong selector; save observations.",
+      "question": "What does ImagePullBackOff indicate?",
+      "answer": "Kubernetes repeatedly fails pulling the image.",
+      "prep": "Sandbox, network, no production access.",
+      "week": 7,
+      "revision": false,
+      "day": 53,
+      "link": [
+        "Kubernetes · Debug Pods",
+        "https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/"
+      ],
+      "py": [
+        "Object-oriented programming",
+        "https://cs50.harvard.edu/python/weeks/8/"
+      ]
+    },
+    {
+      "title": "Resources and scaling",
+      "resource": "kresources",
+      "section": "Requests versus limits; CPU and memory; scheduling.",
+      "lab": "Add CPU request 100m and memory request 64Mi to demo Pod; limit 250m/128Mi if suitable; inspect describe and get; explain why HPA needs metrics; don't force OOM on own laptop.",
+      "python": "Read mock CPU/memory metrics and classify thresholds.",
+      "project": "Document reasonable resource limits as lab starting values, not benchmarks.",
+      "question": "What is a request?",
+      "answer": "Resource amount used for scheduling decisions.",
+      "prep": "Cluster; do not install heavy metrics stack if limited.",
+      "week": 7,
+      "revision": false,
+      "day": 54,
+      "link": [
+        "Kubernetes · Resource management for pods and containers",
+        "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/"
+      ],
+      "py": [
+        "Object-oriented programming",
+        "https://cs50.harvard.edu/python/weeks/8/"
+      ]
+    },
+    {
+      "title": "Safe rollout & recovery runbook",
+      "resource": "kdeploy",
+      "section": "Deployment rollout status/history; clean up only your namespace.",
+      "lab": "Create a new disposable namespace; deploy and update web; simulate bad tag; inspect rollout; undo; verify readiness; save manifests and delete your own namespace after recording.",
+      "python": "Write dry-run recovery script that logs intended action without executing commands.",
+      "project": "Draft safeguards: allowed namespace, rate limit, approval, cooldown, logs.",
+      "question": "Why use a dry run?",
+      "answer": "Preview intended effects before changing real resources.",
+      "prep": "Disposable namespace; nothing shared or production.",
+      "week": 7,
+      "revision": false,
+      "day": 55,
+      "link": [
+        "Kubernetes · Deployments",
+        "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+      ],
+      "py": [
+        "Object-oriented programming",
+        "https://cs50.harvard.edu/python/weeks/8/"
+      ]
+    },
+    {
+      "title": "Boss battle · Kubernetes troubleshooting & safe recovery",
+      "resource": "kconfig",
+      "section": "Review the exact lessons and notes from this week. Start without notes, then revisit any missed section.",
+      "lab": "Diagnose one ImagePullBackOff and one failed readiness check with get/describe/logs; document root cause and recover using the correct image/config.",
+      "python": "Redo one exercise from this week without copying. Test a normal case and an invalid or edge case; explain the output.",
+      "project": "Collect your own evidence, commit a sanitized summary of the week, and update your project issues. If a core task was missed, finish it before progressing.",
+      "question": "Can you explain this week’s most important tool, its use, one failure mode and how you diagnosed it?",
+      "answer": "Use your lab evidence: define what it does, show one command or artifact, describe a failure and explain the verified fix. Score with the rubric.",
+      "prep": "Bring this week’s notes, error journal, repo and lab access. Reserve 30 minutes for catch-up.",
+      "week": 7,
+      "revision": true,
+      "day": 56,
+      "link": [
+        "Kubernetes · ConfigMaps",
+        "https://kubernetes.io/docs/concepts/configuration/configmap/"
+      ],
+      "py": [
+        "Object-oriented programming",
+        "https://cs50.harvard.edu/python/weeks/8/"
+      ]
+    },
+    {
+      "title": "Metrics, logs and traces",
+      "resource": "sre",
+      "section": "Four golden signals: latency, traffic, errors, saturation.",
+      "lab": "List one metric and one log per golden signal; run local demo and send 10 curl requests; capture timestamps/status; distinguish symptom from cause.",
+      "python": "Use logging module with INFO/WARNING/ERROR levels and a timestamp format.",
+      "project": "Define measurable baseline, 10 sample requests and incident schema.",
+      "question": "Why monitor latency and error rate together?",
+      "answer": "Fast failed requests can mask a broken user experience.",
+      "prep": "Demo service and local terminal.",
+      "week": 8,
+      "revision": false,
+      "day": 57,
+      "link": [
+        "Google SRE · Monitoring Distributed Systems",
+        "https://sre.google/sre-book/monitoring-distributed-systems/"
+      ],
+      "py": [
+        "Object-oriented programming",
+        "https://cs50.harvard.edu/python/weeks/8/"
+      ]
+    },
+    {
+      "title": "Prometheus setup",
+      "resource": "prom",
+      "section": "Configure Prometheus to scrape itself and open its expression browser.",
+      "lab": "Create prometheus.yml with job prometheus target localhost:9090 per tutorial; run via Docker bind mount config on 127.0.0.1:9090; query up; inspect targets page; stop lab when done.",
+      "python": "Generate fake metric samples and compute percentage of successful checks.",
+      "project": "Commit monitoring config and screenshot of up; label local lab.",
+      "question": "What is scraping?",
+      "answer": "Periodically collecting metrics from a target endpoint.",
+      "prep": "Docker available; port 9090 free.",
+      "week": 8,
+      "revision": false,
+      "day": 58,
+      "link": [
+        "Prometheus · Getting started",
+        "https://prometheus.io/docs/prometheus/latest/getting_started/"
+      ],
+      "py": [
+        "Object-oriented programming",
+        "https://cs50.harvard.edu/python/weeks/8/"
+      ]
+    },
+    {
+      "title": "PromQL and instrumentation",
+      "resource": "promql",
+      "section": "Select time series, label matchers, range vectors and rate().",
+      "lab": "Query up, process_cpu_seconds_total and rate(process_cpu_seconds_total[5m]); add Python prometheus_client to demo if comfortable, expose /metrics with known counter; update target using Compose service DNS.",
+      "python": "Implement Counter using prometheus_client; increment on each simulated request.",
+      "project": "Save three queries and explain each; record scrape interval.",
+      "question": "What does rate calculate?",
+      "answer": "Per-second average increase of a counter over a time range.",
+      "prep": "Prometheus running; at least 5 min samples for rate.",
+      "week": 8,
+      "revision": false,
+      "day": 59,
+      "link": [
+        "Prometheus · Querying basics",
+        "https://prometheus.io/docs/prometheus/latest/querying/basics/"
+      ],
+      "py": [
+        "Object-oriented programming",
+        "https://cs50.harvard.edu/python/weeks/8/"
+      ]
+    },
+    {
+      "title": "Grafana dashboard",
+      "resource": "graf",
+      "section": "Add data source and create dashboard/panel.",
+      "lab": "Launch Grafana locally via Docker/Compose; bind 127.0.0.1:3000; add Prometheus URL through shared network (prometheus:9090 if Compose service); build panels for up, request rate and error count if instrumented.",
+      "python": "Export mock metrics as CSV with timestamp and success field.",
+      "project": "Save dashboard JSON or screenshots; include time range and data source.",
+      "question": "What is a dashboard for?",
+      "answer": "Visualizing measured system behavior over time.",
+      "prep": "Prometheus + Grafana; change local default password if prompted.",
+      "week": 8,
+      "revision": false,
+      "day": 60,
+      "link": [
+        "Grafana · Getting started",
+        "https://grafana.com/docs/grafana/latest/getting-started/"
+      ],
+      "py": [
+        "Object-oriented programming",
+        "https://cs50.harvard.edu/python/weeks/8/"
+      ]
+    },
+    {
+      "title": "Alert rules and incident timing",
+      "resource": "alert",
+      "section": "Defining alerting rules; pending and firing states.",
+      "lab": "Create rule up == 0 with for: 30s for a scraped demo service (not self-monitoring only); stop target; check Prometheus Alerts page; restart; measure detection/recovery; no paging external services.",
+      "python": "Add bounded retries and log failures; simulate timeout.",
+      "project": "Save alert rule and timings with limitations; record false-positive mitigation.",
+      "question": "Why require a duration before firing?",
+      "answer": "To reduce noisy alerts for transient failures.",
+      "prep": "Scraped demo target separate from Prometheus.",
+      "week": 8,
+      "revision": false,
+      "day": 61,
+      "link": [
+        "Prometheus · Alerting rules",
+        "https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/"
+      ],
+      "py": [
+        "Object-oriented programming",
+        "https://cs50.harvard.edu/python/weeks/8/"
+      ]
+    },
+    {
+      "title": "DevSecOps image scan",
+      "resource": "trivy",
+      "section": "Installation and container image scanning quickstart.",
+      "lab": "Use local Trivy install or approved Docker image instructions; scan demo image via trivy image ascend-demo:dev if accessible; document severity and remediation; rebuild dependencies if safe; compare results without hiding failures.",
+      "python": "CS50P week 9 et cetera: argparse revisit; create report CLI for severity counts from sample JSON.",
+      "project": "Document scan date, image digest and remediation actually performed.",
+      "question": "Why scan images in CI?",
+      "answer": "Catch known vulnerable components before distribution.",
+      "prep": "Docker image, internet for vulnerability DB; no private credentials.",
+      "week": 8,
+      "revision": false,
+      "day": 62,
+      "link": [
+        "Trivy · Getting started",
+        "https://trivy.dev/latest/getting-started/"
+      ],
+      "py": [
+        "Object-oriented programming",
+        "https://cs50.harvard.edu/python/weeks/8/"
+      ]
+    },
+    {
+      "title": "Boss battle · Observability, SRE & security",
+      "resource": "sre",
+      "section": "Review the exact lessons and notes from this week. Start without notes, then revisit any missed section.",
+      "lab": "Simulate one local service outage, collect time-to-detection and recovery, show Grafana or Prometheus query, and explain an actionable alert.",
+      "python": "Redo one exercise from this week without copying. Test a normal case and an invalid or edge case; explain the output.",
+      "project": "Collect your own evidence, commit a sanitized summary of the week, and update your project issues. If a core task was missed, finish it before progressing.",
+      "question": "Can you explain this week’s most important tool, its use, one failure mode and how you diagnosed it?",
+      "answer": "Use your lab evidence: define what it does, show one command or artifact, describe a failure and explain the verified fix. Score with the rubric.",
+      "prep": "Bring this week’s notes, error journal, repo and lab access. Reserve 30 minutes for catch-up.",
+      "week": 8,
+      "revision": true,
+      "day": 63,
+      "link": [
+        "Google SRE · Monitoring Distributed Systems",
+        "https://sre.google/sre-book/monitoring-distributed-systems/"
+      ],
+      "py": [
+        "Object-oriented programming",
+        "https://cs50.harvard.edu/python/weeks/8/"
+      ]
+    },
+    {
+      "title": "Decide the real problem",
+      "resource": "slo",
+      "section": "SLI, SLO and SLA distinctions; choose an operational problem before building.",
+      "lab": "Write problem statement, user, baseline pain, scope, out-of-scope, success metric; ask mentor to approve capstone; pick a project that needs automation and evidence.",
+      "python": "Design input/output contracts for the core automation function.",
+      "project": "Create issue board with milestones: detect, diagnose, act safely, verify, report (adapt after approval).",
+      "question": "What is an SLI?",
+      "answer": "A measured indicator of service performance.",
+      "prep": "Bring prior notes and project options; capstone is provisional until approved.",
+      "week": 9,
+      "revision": false,
+      "day": 64,
+      "link": [
+        "Google SRE · Service Level Objectives",
+        "https://sre.google/sre-book/service-level-objectives/"
+      ],
+      "py": [
+        "Et cetera & review",
+        "https://cs50.harvard.edu/python/weeks/9/"
+      ]
+    },
+    {
+      "title": "Architecture and contracts",
+      "resource": "incident",
+      "section": "Incident response roles and operational coordination; choose a narrow failure scenario.",
+      "lab": "Diagram service, checker, metrics and recovery interface; choose one local failure mode; define event JSON fields and tests; define manual approval and dry-run.",
+      "python": "Implement event schema with timestamp, service, state, evidence; use dict or dataclass.",
+      "project": "Commit ADR for architecture and safety boundaries.",
+      "question": "Why start with one failure mode?",
+      "answer": "To validate end-to-end behavior before increasing complexity.",
+      "prep": "Approved project scope or disposable harness fallback.",
+      "week": 9,
+      "revision": false,
+      "day": 65,
+      "link": [
+        "Google SRE Workbook · Incident Response",
+        "https://sre.google/workbook/incident-response/"
+      ],
+      "py": [
+        "Et cetera & review",
+        "https://cs50.harvard.edu/python/weeks/9/"
+      ]
+    },
+    {
+      "title": "Detection and diagnosis",
+      "resource": "pytest",
+      "section": "Test assertions and expected errors; verify behavior before integrating.",
+      "lab": "Implement checker with timeout, expected response and bounded consecutive failures; run local healthy then stopped service; record observations; test timeout and 503 with mocks.",
+      "python": "Write tests for healthy, failure, timeout and threshold behavior.",
+      "project": "Commit detection component and evidence; no uncontrolled restarts.",
+      "question": "Why require consecutive failures?",
+      "answer": "Avoid reacting to a single transient error.",
+      "prep": "Demo app and test harness.",
+      "week": 9,
+      "revision": false,
+      "day": 66,
+      "link": [
+        "pytest · Get started",
+        "https://docs.pytest.org/en/stable/getting-started.html"
+      ],
+      "py": [
+        "Et cetera & review",
+        "https://cs50.harvard.edu/python/weeks/9/"
+      ]
+    },
+    {
+      "title": "Recovery safeguards",
+      "resource": "kprobe",
+      "section": "Review liveness/readiness and why restart is not always the remedy.",
+      "lab": "Use dry-run action first, allowlist only disposable target and max one action per incident; simulate recovery using approved local action; verify endpoint after; if still failed, stop and report.",
+      "python": "Implement guard function with cooldown and allowlist; unit test rejection.",
+      "project": "Commit guard and rollback runbook; no self-healing claims without measured recovery.",
+      "question": "Why verify after remediation?",
+      "answer": "An action is not proof that the service recovered.",
+      "prep": "Disposable local target, explicit safe allowlist.",
+      "week": 9,
+      "revision": false,
+      "day": 67,
+      "link": [
+        "Kubernetes · Configure liveness, readiness and startup probes",
+        "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/"
+      ],
+      "py": [
+        "Et cetera & review",
+        "https://cs50.harvard.edu/python/weeks/9/"
+      ]
+    },
+    {
+      "title": "CI and infrastructure integration",
+      "resource": "actionsPy",
+      "section": "Review Python tests in workflows and build step.",
+      "lab": "Ensure clean clone setup, lint only if useful; CI runs tests; build tagged image; Compose launches components; Terraform local sample and Kubernetes manifests are separate documented alternatives.",
+      "python": "Write failure-mode tests and fixtures; run pytest -q.",
+      "project": "Commit passing pipeline and reproducible commands; remove any secrets/state.",
+      "question": "What makes a build reproducible?",
+      "answer": "Defined versions, inputs and repeatable steps.",
+      "prep": "Working CI and local repo.",
+      "week": 9,
+      "revision": false,
+      "day": 68,
+      "link": [
+        "GitHub Actions · Building and testing Python",
+        "https://docs.github.com/en/actions/use-cases-and-examples/building-and-testing/building-and-testing-python"
+      ],
+      "py": [
+        "Et cetera & review",
+        "https://cs50.harvard.edu/python/weeks/9/"
+      ]
+    },
+    {
+      "title": "Project evidence & demo",
+      "resource": "postmortem",
+      "section": "Blameless incident postmortems; what happened, impact, response and improvements.",
+      "lab": "Run 3–5 controlled trials; measure detection time and recovery time consistently; report failures, median and conditions; take screenshots; write postmortem and demo script.",
+      "python": "Generate CSV with trial, detection_s, recovery_s, result; compute median from observed only.",
+      "project": "Draft README with architecture, setup, limitations and results; save demo evidence.",
+      "question": "What should an incident report include?",
+      "answer": "Timeline, impact, evidence, root cause, mitigation and follow-up.",
+      "prep": "Project works locally; record honest measured values, not estimates.",
+      "week": 9,
+      "revision": false,
+      "day": 69,
+      "link": [
+        "Google SRE · Postmortem Culture",
+        "https://sre.google/sre-book/postmortem-culture/"
+      ],
+      "py": [
+        "Et cetera & review",
+        "https://cs50.harvard.edu/python/weeks/9/"
+      ]
+    },
+    {
+      "title": "Boss battle · Project implementation & deployment",
+      "resource": "slo",
+      "section": "Review the exact lessons and notes from this week. Start without notes, then revisit any missed section.",
+      "lab": "Demo a failure detection loop, safe dry-run or controlled recovery in a sandbox, dashboard evidence and a versioned rollback. Report what is and is not implemented.",
+      "python": "Redo one exercise from this week without copying. Test a normal case and an invalid or edge case; explain the output.",
+      "project": "Collect your own evidence, commit a sanitized summary of the week, and update your project issues. If a core task was missed, finish it before progressing.",
+      "question": "Can you explain this week’s most important tool, its use, one failure mode and how you diagnosed it?",
+      "answer": "Use your lab evidence: define what it does, show one command or artifact, describe a failure and explain the verified fix. Score with the rubric.",
+      "prep": "Bring this week’s notes, error journal, repo and lab access. Reserve 30 minutes for catch-up.",
+      "week": 9,
+      "revision": true,
+      "day": 70,
+      "link": [
+        "Google SRE · Service Level Objectives",
+        "https://sre.google/sre-book/service-level-objectives/"
+      ],
+      "py": [
+        "Et cetera & review",
+        "https://cs50.harvard.edu/python/weeks/9/"
+      ]
+    },
+    {
+      "title": "Certification checkpoint",
+      "resource": "quickcert",
+      "section": "Start the free 2-hour DevOps and DevSecOps course: first half. Review material against your lab experience.",
+      "lab": "Enroll in free SkillUp track only; spend learning and lab time on first half, noting gaps; inspect CS50P gradebook if pursuing it; verify AWS badge status. Never pay for an upgrade.",
+      "python": "Complete outstanding CS50P week 0–2 problems in official environment (not copy solutions).",
+      "project": "Create credential tracker with real links and status; do not claim completion yet.",
+      "question": "What is required for free CS50 certificate?",
+      "answer": "At least 70% on each problem and final project under current requirements.",
+      "prep": "CS50 submission setup and AWS access.",
+      "week": 10,
+      "revision": false,
+      "day": 71,
+      "link": [
+        "Simplilearn SkillUp · Introduction to DevOps and DevSecOps",
+        "https://www.simplilearn.com/introduction-to-devops-and-devsecops-skillup"
+      ],
+      "py": [
+        "Et cetera & review",
+        "https://cs50.harvard.edu/python/weeks/9/"
+      ]
+    },
+    {
+      "title": "AWS learning evidence",
+      "resource": "aws",
+      "section": "Resume an eligible AWS Educate course; use remaining study time to finish free DevOps and DevSecOps course.",
+      "lab": "Complete remaining SkillUp lessons; claim course completion certificate if offered after requirements; then continue AWS Educate module/assessment in remaining time; claim badge only when available; note actual title.",
+      "python": "Review exceptions and files; finish one outstanding CS50P problem from weeks 3–4.",
+      "project": "Add learning evidence to GitHub only after verification.",
+      "question": "Is an Educate badge AWS Certification?",
+      "answer": "No; it is learning evidence, not the paid professional exam.",
+      "prep": "AWS Educate account; retry assessment if not passed.",
+      "week": 10,
+      "revision": false,
+      "day": 72,
+      "link": [
+        "AWS Educate · Cloud essentials and free labs",
+        "https://aws.amazon.com/getting-started/cloud-essentials/"
+      ],
+      "py": [
+        "Et cetera & review",
+        "https://cs50.harvard.edu/python/weeks/9/"
+      ]
+    },
+    {
+      "title": "Reproducibility drill",
+      "resource": "resume",
+      "section": "README purpose, setup, usage and support sections.",
+      "lab": "Clone own sanitized repo to a new folder; create venv, install, test, build, run; record missing steps and fix README; verify cleanup; don't delete existing workspace.",
+      "python": "Finish remaining priority CS50P tests or CSV problems; add tests to capstone.",
+      "project": "Publish reproducible runbook and screenshots of clean setup.",
+      "question": "Why test a clean clone?",
+      "answer": "To find hidden dependencies and missing documentation.",
+      "prep": "Repo available locally; use separate folder.",
+      "week": 10,
+      "revision": false,
+      "day": 73,
+      "link": [
+        "GitHub Docs · About READMEs",
+        "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes"
+      ],
+      "py": [
+        "Et cetera & review",
+        "https://cs50.harvard.edu/python/weeks/9/"
+      ]
+    },
+    {
+      "title": "Security and cost guardrails",
+      "resource": "trivy",
+      "section": "Review scan and misconfiguration concepts; check least privilege again.",
+      "lab": "Scan image again; check git status/log for accidental secrets; verify .gitignore; inspect container port mappings; verify no personal AWS resources or charges created; clean up local sandbox.",
+      "python": "Complete outstanding CS50P week 7–8 task; write error handling for invalid input.",
+      "project": "Create security checklist and mention unaddressed risks.",
+      "question": "Why do not scanner results prove security?",
+      "answer": "They cover known risks and may miss issues.",
+      "prep": "Demo image and git repo; no credentials.",
+      "week": 10,
+      "revision": false,
+      "day": 74,
+      "link": [
+        "Trivy · Getting started",
+        "https://trivy.dev/latest/getting-started/"
+      ],
+      "py": [
+        "Et cetera & review",
+        "https://cs50.harvard.edu/python/weeks/9/"
+      ]
+    },
+    {
+      "title": "CS50P final project planning",
+      "resource": "cs50",
+      "section": "Final Project specification and academic honesty; only attempt if enough time and own work.",
+      "lab": "Decide whether your independently written Python automation fits official final project requirements; if not choose separate small CLI; plan tests and README; complete outstanding assignments first.",
+      "python": "Implement or polish own functions and tests following actual course rules.",
+      "project": "Separate course submissions from portfolio as needed; never claim submitted without evidence.",
+      "question": "What is a completion certificate?",
+      "answer": "Evidence of satisfying a course's requirements, different from professional exam.",
+      "prep": "Check gradebook; do not overload deadline.",
+      "week": 10,
+      "revision": false,
+      "day": 75,
+      "link": [
+        "Harvard · CS50P course and problem sets",
+        "https://cs50.harvard.edu/python/"
+      ],
+      "py": [
+        "Et cetera & review",
+        "https://cs50.harvard.edu/python/weeks/9/"
+      ]
+    },
+    {
+      "title": "Career checkpoint",
+      "resource": "cert",
+      "section": "Check official certificate requirements and gradebook again; claim if eligible.",
+      "lab": "Review pass status; complete pending assignments if feasible; download free credential only on eligibility; make DevOps resume draft with tested skills, links and measured outcomes.",
+      "python": "Practice a 20-minute independent automation exercise: read file, handle errors, summarize counts.",
+      "project": "Prepare truthful resume bullets and list what remains.",
+      "question": "What should a resume claim quantify?",
+      "answer": "Actual measured results with context.",
+      "prep": "Resume draft, actual badges and project results.",
+      "week": 10,
+      "revision": false,
+      "day": 76,
+      "link": [
+        "Harvard · Free CS50P certificate requirements",
+        "https://cs50.harvard.edu/python/certificate/"
+      ],
+      "py": [
+        "Et cetera & review",
+        "https://cs50.harvard.edu/python/weeks/9/"
+      ]
+    },
+    {
+      "title": "Boss battle · Free certificate route & hardening",
+      "resource": "quickcert",
+      "section": "Review the exact lessons and notes from this week. Start without notes, then revisit any missed section.",
+      "lab": "Complete a real eligible badge assessment, show certificate status honestly, reproduce setup from clean directory, and explain security tradeoffs.",
+      "python": "Redo one exercise from this week without copying. Test a normal case and an invalid or edge case; explain the output.",
+      "project": "Collect your own evidence, commit a sanitized summary of the week, and update your project issues. If a core task was missed, finish it before progressing.",
+      "question": "Can you explain this week’s most important tool, its use, one failure mode and how you diagnosed it?",
+      "answer": "Use your lab evidence: define what it does, show one command or artifact, describe a failure and explain the verified fix. Score with the rubric.",
+      "prep": "Bring this week’s notes, error journal, repo and lab access. Reserve 30 minutes for catch-up.",
+      "week": 10,
+      "revision": true,
+      "day": 77,
+      "link": [
+        "Simplilearn SkillUp · Introduction to DevOps and DevSecOps",
+        "https://www.simplilearn.com/introduction-to-devops-and-devsecops-skillup"
+      ],
+      "py": [
+        "Et cetera & review",
+        "https://cs50.harvard.edu/python/weeks/9/"
+      ]
+    },
+    {
+      "title": "Linux and networking interview",
+      "resource": "linux",
+      "section": "Review file, process, permission, pipe and administrator sections; revisit DNS article.",
+      "lab": "Without notes create file, set mode, search ERROR, check disk and process; start local HTTP server, inspect port and curl; explain failed port connection.",
+      "python": "Independent 20-minute script: count errors in file and handle missing file.",
+      "project": "Record 5 interview Q&As in own words; apply to one credible entry role.",
+      "question": "How diagnose connection refused?",
+      "answer": "Check service listening, port, host and firewall context.",
+      "prep": "Linux sandbox and timer.",
+      "week": 11,
+      "revision": false,
+      "day": 78,
+      "link": [
+        "Ubuntu · The Linux command line for beginners",
+        "https://ubuntu.com/os/docs/latest/tutorial/learn-the-command-line/the-linux-command-line-for-beginners/"
+      ],
+      "py": [
+        "Et cetera & review",
+        "https://cs50.harvard.edu/python/weeks/9/"
+      ]
+    },
+    {
+      "title": "Git, Docker and pipeline interview",
+      "resource": "workshop",
+      "section": "Review image build, container networking and Compose; GitHub workflow logs.",
+      "lab": "Build and run demo from memory; show logs and inspect; fix failing workflow/test; show branch history and explain rollback.",
+      "python": "Write tests for status function without AI hints.",
+      "project": "Update demo talk-track and apply to one relevant internship.",
+      "question": "Why is CI not the same as deployment?",
+      "answer": "Testing/integration can happen without deploying.",
+      "prep": "Demo repo, Docker and GitHub.",
+      "week": 11,
+      "revision": false,
+      "day": 79,
+      "link": [
+        "Docker · Get started workshop",
+        "https://docs.docker.com/get-started/workshop/"
+      ],
+      "py": [
+        "Et cetera & review",
+        "https://cs50.harvard.edu/python/weeks/9/"
+      ]
+    },
+    {
+      "title": "Cloud and IaC interview",
+      "resource": "tf",
+      "section": "Review Docker Terraform lifecycle, variables and state; AWS basics from notes.",
+      "lab": "Draw VPC, public/private subnet, IAM role and EC2; terraform init/plan/apply/destroy disposable local example; explain state protection.",
+      "python": "Parse mock cloud inventory and report missing tags.",
+      "project": "Add architecture tradeoffs to README; apply to one cloud support role.",
+      "question": "Terraform vs Ansible?",
+      "answer": "Terraform provisions resources; Ansible commonly configures systems.",
+      "prep": "Terraform Docker local lab; AWS theory only unless sandbox.",
+      "week": 11,
+      "revision": false,
+      "day": 80,
+      "link": [
+        "HashiCorp · Get Started — Docker",
+        "https://developer.hashicorp.com/terraform/tutorials/docker-get-started"
+      ],
+      "py": [
+        "Et cetera & review",
+        "https://cs50.harvard.edu/python/weeks/9/"
+      ]
+    },
+    {
+      "title": "Kubernetes interview",
+      "resource": "kdebug",
+      "section": "Review Pods, Services, Deployments, troubleshooting and events.",
+      "lab": "In playground deploy nginx, expose service, scale to 2, break selector or tag, fix using evidence; explain probes and show rollout undo.",
+      "python": "Write simple retry wrapper with max attempts, timeout and logging.",
+      "project": "Record commands and result; apply to one platform/DevOps role.",
+      "question": "Where look first for a pending/crashing Pod?",
+      "answer": "kubectl get, describe/events and logs if container started.",
+      "prep": "Browser cluster and saved manifests.",
+      "week": 11,
+      "revision": false,
+      "day": 81,
+      "link": [
+        "Kubernetes · Debug Pods",
+        "https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/"
+      ],
+      "py": [
+        "Et cetera & review",
+        "https://cs50.harvard.edu/python/weeks/9/"
+      ]
+    },
+    {
+      "title": "Monitoring and incident interview",
+      "resource": "incident",
+      "section": "Incident coordination and escalation; revisit golden signals.",
+      "lab": "Present incident report, alert threshold and evidence; explain median recovery time and sample limits; make a simple postmortem improvement plan.",
+      "python": "Explain own automation code line by line and run tests from memory.",
+      "project": "Record 3-minute demo video or rehearsal; improve resume with real metrics.",
+      "question": "What is MTTR?",
+      "answer": "Mean time to restore/repair as defined for the incident context.",
+      "prep": "Project measurements and screenshots.",
+      "week": 11,
+      "revision": false,
+      "day": 82,
+      "link": [
+        "Google SRE Workbook · Incident Response",
+        "https://sre.google/workbook/incident-response/"
+      ],
+      "py": [
+        "Et cetera & review",
+        "https://cs50.harvard.edu/python/weeks/9/"
+      ]
+    },
+    {
+      "title": "Final review & applications",
+      "resource": "resume",
+      "section": "Review README sections and portfolio presentation; no new tool learning.",
+      "lab": "Complete missing core skill evidence; check repo link and README; tailor resume to 3 junior roles; practice self-intro; list next 30-day improvement goals.",
+      "python": "Do final independent mini challenge: read statuses from JSON, summarize and exit nonzero on failures.",
+      "project": "Finalize portfolio, credential record and next steps; submit only honest applications yourself.",
+      "question": "What matters more than listing tools?",
+      "answer": "Demonstrating real understanding, implementation and troubleshooting.",
+      "prep": "Resume, badge/certificate status, project repo.",
+      "week": 11,
+      "revision": false,
+      "day": 83,
+      "link": [
+        "GitHub Docs · About READMEs",
+        "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes"
+      ],
+      "py": [
+        "Et cetera & review",
+        "https://cs50.harvard.edu/python/weeks/9/"
+      ]
+    },
+    {
+      "title": "Boss battle · Technical assessments & job applications",
+      "resource": "linux",
+      "section": "Review the exact lessons and notes from this week. Start without notes, then revisit any missed section.",
+      "lab": "Conduct a 45-minute mock interview: Linux, networking, Git, Docker, CI, cloud, K8s and Python plus a five-minute project demo. Record gaps and rerun only weak areas.",
+      "python": "Redo one exercise from this week without copying. Test a normal case and an invalid or edge case; explain the output.",
+      "project": "Collect your own evidence, commit a sanitized summary of the week, and update your project issues. If a core task was missed, finish it before progressing.",
+      "question": "Can you explain this week’s most important tool, its use, one failure mode and how you diagnosed it?",
+      "answer": "Use your lab evidence: define what it does, show one command or artifact, describe a failure and explain the verified fix. Score with the rubric.",
+      "prep": "Bring this week’s notes, error journal, repo and lab access. Reserve 30 minutes for catch-up.",
+      "week": 11,
+      "revision": true,
+      "day": 84,
+      "link": [
+        "Ubuntu · The Linux command line for beginners",
+        "https://ubuntu.com/os/docs/latest/tutorial/learn-the-command-line/the-linux-command-line-for-beginners/"
+      ],
+      "py": [
+        "Et cetera & review",
+        "https://cs50.harvard.edu/python/weeks/9/"
+      ]
+    },
+    {
+      "title": "Restore a backup",
+      "resource": "slo",
+      "section": "Set a recovery target and maximum acceptable data loss.",
+      "lab": "Create a lab folder and a separate recovery folder. Write three sample events. Archive with tar -czf events.tgz lab/. Extract using tar -xzf events.tgz -C recovery/. Compare diff -r lab recovery/lab. Time the restore.",
+      "python": "Use pathlib and hashlib to compare the original file and restored copy.",
+      "project": "Add a restore drill with your measured time and acceptable data loss.",
+      "question": "RTO vs RPO?",
+      "answer": "RTO sets the target recovery time. RPO sets the acceptable data loss measured in time.",
+      "week": 12,
+      "day": 85,
+      "revision": false,
+      "prep": "Sandbox files and two empty folders",
+      "link": [
+        "Google SRE · Service Level Objectives",
+        "https://sre.google/sre-book/service-level-objectives/"
+      ],
+      "py": [
+        "Et cetera & review",
+        "https://cs50.harvard.edu/python/weeks/9/"
+      ]
+    },
+    {
+      "title": "Test a slow service",
+      "resource": "sre",
+      "section": "Review the latency and error signals.",
+      "lab": "In a disposable copy, delay one test endpoint by one second. Make 20 sequential requests to localhost. Record duration and response status before and after. Remove the delay.",
+      "python": "Sort samples and compute a nearest-rank p95 using math.ceil. Test an empty set.",
+      "project": "Publish the test conditions and observed latency distribution.",
+      "question": "Why inspect p95?",
+      "answer": "An average may hide slow responses. The 95th percentile describes the upper tail.",
+      "week": 12,
+      "day": 86,
+      "revision": false,
+      "prep": "Disposable demo API and timer",
+      "link": [
+        "Google SRE · Monitoring Distributed Systems",
+        "https://sre.google/sre-book/monitoring-distributed-systems/"
+      ],
+      "py": [
+        "Et cetera & review",
+        "https://cs50.harvard.edu/python/weeks/9/"
+      ]
+    },
+    {
+      "title": "Rehearse a canary release",
+      "resource": "nginx",
+      "section": "Read the proxy server example. Map the two upstream ports.",
+      "lab": "Run a stable demo on localhost:8001 and a candidate on 8002. Send nine local checks to stable and one to candidate per round. Force a failing candidate in your test fixture and stop routing to it.",
+      "python": "Write a loop that records which version each check hit and halts on a failing candidate.",
+      "project": "Save the rollout threshold and evidence of rollback. Label the exercise a simulation.",
+      "question": "Why use a canary?",
+      "answer": "A small initial audience limits exposure while you measure the change.",
+      "week": 12,
+      "day": 87,
+      "revision": false,
+      "prep": "Two local ports and two tagged images",
+      "link": [
+        "NGINX · Beginner's Guide",
+        "https://nginx.org/en/docs/beginners_guide.html"
+      ],
+      "py": [
+        "Et cetera & review",
+        "https://cs50.harvard.edu/python/weeks/9/"
+      ]
+    },
+    {
+      "title": "Automate release checks",
+      "resource": "actionsPy",
+      "section": "Revisit job dependencies and testing.",
+      "lab": "Create a branch. Run unit tests before building the image. Add a smoke test that polls the running container with a timeout. Fail a test on purpose and verify that the build is skipped. Fix and rerun.",
+      "python": "Return a nonzero exit code on a failed health check and cover this with a test.",
+      "project": "Link the failed and passing runs in a release checklist.",
+      "question": "What is a release gate?",
+      "answer": "A condition that must pass before promoting an artifact.",
+      "week": 12,
+      "day": 88,
+      "revision": false,
+      "prep": "GitHub workflow and tested image",
+      "link": [
+        "GitHub Actions · Building and testing Python",
+        "https://docs.github.com/en/actions/use-cases-and-examples/building-and-testing/building-and-testing-python"
+      ],
+      "py": [
+        "Et cetera & review",
+        "https://cs50.harvard.edu/python/weeks/9/"
+      ]
+    },
+    {
+      "title": "Run an incident handoff",
+      "resource": "incident",
+      "section": "Review incident command and communication.",
+      "lab": "Ask a friend to choose a failure from your lab notes or draw one randomly. Diagnose it within 20 minutes using only logs and metrics. Write two status updates, then recover the service and verify.",
+      "python": "Build a timestamped incident timeline from the collected JSON events.",
+      "project": "Add a blameless review with an owner and test for each corrective action.",
+      "question": "How do you confirm recovery?",
+      "answer": "Verify user-facing checks and sustained normal metrics, then communicate the result.",
+      "week": 12,
+      "day": 89,
+      "revision": false,
+      "prep": "Working lab and incident log",
+      "link": [
+        "Google SRE Workbook · Incident Response",
+        "https://sre.google/workbook/incident-response/"
+      ],
+      "py": [
+        "Et cetera & review",
+        "https://cs50.harvard.edu/python/weeks/9/"
+      ]
+    },
+    {
+      "title": "Ship your portfolio release",
+      "resource": "resume",
+      "section": "Review project setup and usage instructions.",
+      "lab": "Rehearse a clean install, run tests, demonstrate one controlled failure and recovery. Record a five-minute demo. Check all links and remove secrets before sharing.",
+      "python": "Run your CLI against a valid file, an empty file and malformed input. Explain each exit code.",
+      "project": "Tag the tested revision. Submit your repository to the showcase and prepare a truthful resume bullet.",
+      "question": "How would you defend your design?",
+      "answer": "Describe the user problem, one tradeoff, one measured result and one limitation. Show the evidence.",
+      "week": 12,
+      "day": 90,
+      "revision": true,
+      "prep": "Clean checkout and evidence folder",
+      "link": [
+        "GitHub Docs · About READMEs",
+        "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes"
+      ],
+      "py": [
+        "Et cetera & review",
+        "https://cs50.harvard.edu/python/weeks/9/"
+      ]
+    }
+  ]
+}
