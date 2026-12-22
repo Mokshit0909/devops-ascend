@@ -1,6 +1,21 @@
 # DevOps Ascend 2.0
 
-A public-access, 90-day DevOps learning app with Python exercises, a reliability capstone and optional community participation. This repository is independent of the original personal tracker and portfolio.
+[![Academy checks](https://github.com/Mokshit0909/devops-ascend/actions/workflows/ci.yml/badge.svg)](https://github.com/Mokshit0909/devops-ascend/actions/workflows/ci.yml)
+
+Learn DevOps by building a reliability project over 90 days. Each morning pairs a hands-on lab with Python practice, a project task and an interview question.
+
+![Daily learning dashboard](academy.png)
+
+## Try the academy
+
+Open **Today** to start a focus session. Check off each task, save a note and see what to prepare for tomorrow. Use **Learning path** to revisit a lab or jump ahead.
+
+
+## Engineering overview
+
+- **Next.js and TypeScript** serve a guest experience with local progress and backup export.
+- **Supabase Auth and PostgreSQL** support synced accounts, opt-in rankings, weekly leagues and moderated project submissions.
+- **GitHub Actions** runs curriculum checks, database permission tests, a production build and Chromium smoke tests on pushes and pull requests.
 
 ## Run locally
 
@@ -13,22 +28,6 @@ npm run dev
 ```
 
 Open http://localhost:3000. Without Supabase configuration the app runs in guest mode. Local progress stays in the current browser. Profile lets you export it and import a backup into an account. Guest focus time does not transfer into ranked totals. Legacy 84-day exports can migrate checklist progress and daily notes. Older journal entries, answers and scores are not migrated. Keep the original backup.
-
-## Publish the source from Windows
-
-Extract the ZIP into a fresh folder and open a PowerShell terminal there. Install Git and GitHub CLI from https://git-scm.com/downloads and https://cli.github.com/ if needed. Set your Git author name and email if you haven't previously committed locally. Review publish.ps1. Run:
-
-```powershell
-.\publish.ps1
-```
-
-It verifies the active GitHub CLI account, initializes a separate local repository if needed and creates the public Mokshit0909/devops-ascend repository with a push. It stops if a remote exists or the repository name is taken. Never paste a token into chat. If you created an empty repository manually, use these commands from the initialized local repo instead, after verifying git remote -v and the account:
-
-```sh
-gh auth setup-git
-git remote add origin https://github.com/Mokshit0909/devops-ascend.git
-git push -u origin main
-```
 
 ## Enable accounts and shared features
 
